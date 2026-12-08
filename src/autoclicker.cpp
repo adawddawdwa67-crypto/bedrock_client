@@ -44,8 +44,8 @@ void AutoClicker::tick() {
         next_click_ = clock::now();
         return;
     }
-    const auto now = clock::now();
-    if (now < next_click_) return;
+    const auto start = clock::now();
+    if (start < next_click_) return;
 
     click_once();
 
@@ -54,5 +54,6 @@ void AutoClicker::tick() {
     std::uniform_real_distribution<double> cps_d(lo, hi);
     std::uniform_real_distribution<double> jit_d(-config.jitter, config.jitter);
     const double interval_ms = (1000.0 / cps_d(rng_)) * (1.0 + jit_d(rng_));
-    next_click_ = clock::now() + std::chrono::microseconds(static_cast<long long>(interval_ms * 1000.0));
+    // schedule from the start of this click, so the release gap does not lower the real CPS
+    next_click_ = start + std::chrono::microseconds(static_cast<long long>(interval_ms * 1000.0));
 }
