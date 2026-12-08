@@ -7,12 +7,18 @@
 #include "input_state.hpp"
 
 struct AutoClickerConfig {
-    double min_cps = 8.0;       // uncalibrated, tune by feel
-    double max_cps = 12.0;      // uncalibrated
-    double jitter = 0.15;       // +-fraction applied to each interval
-    int release_gap_min_ms = 8;
-    int release_gap_max_ms = 18;
+double min_cps = 19.0;      // uncalibrated, target ~20 CPS
+double max_cps = 21.0;      // uncalibrated
+double jitter = 0.10;       // +-fraction applied to each interval
+int release_gap_min_ms = 6;
+int release_gap_max_ms = 12;
 };
+
+class AutoClicker {
+public:
+    explicit AutoClicker(const MouseTracker& tracker) : tracker_(tracker), rng_(std::random_device{}()) {}
+
+class AutoClicker {
 
 class AutoClicker {
 public:
